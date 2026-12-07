@@ -35,16 +35,35 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
 <span class="note">Prototip neoficial · date sintetice în demo</span>
 </header>
 <section class="grid">
-<figure><video src="media/01-home.mp4" poster="media/01-home.jpg" aria-label="Ecranul Acasă cu Road to VMAX" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">1</span>Acasă și Road to VMAX</b><span>Statusul centrului, top 3 și cât mai ai până la pragul VMAX.</span></figcaption></figure>
-<figure><video src="media/02-centers.mp4" poster="media/02-centers.jpg" aria-label="Comutare între centre" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">2</span>Toate cele 5 centre</b><span>Comutare instant între locații, cu pragul specific fiecăruia.</span></figcaption></figure>
-<figure><video src="media/03-leaderboards.mp4" poster="media/03-leaderboards.jpg" aria-label="Clasamente cu podium" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">3</span>Clasamente</b><span>Podium și clasamentele oficiale ale centrului.</span></figcaption></figure>
-<figure><video src="media/04-besttimes.mp4" poster="media/04-besttimes.jpg" aria-label="Timpi cu filtre și căutare" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">4</span>Timpi și căutare</b><span>Filtre după categorie și căutare rapidă a unui pilot.</span></figcaption></figure>
-<figure><video src="media/05-profile.mp4" poster="media/05-profile.jpg" aria-label="Profil pilot și grafic de evoluție" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">5</span>Profil și evoluție</b><span>Recorduri, sectoare pe tur și graficul progresului.</span></figcaption></figure>
-<figure><video src="media/06-session.mp4" poster="media/06-session.jpg" aria-label="Detaliu sesiune" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">6</span>Detaliu sesiune</b><span>Istoricul sesiunilor și clasamentul complet al cursei.</span></figcaption></figure>
-<figure><video src="media/07-teams.mp4" poster="media/07-teams.jpg" aria-label="Echipe: campionat, rezultate, forum" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">7</span>Echipe</b><span>Campionat, rezultate și forumul echipei.</span></figcaption></figure>
-<figure><video src="media/08-card.mp4" poster="media/08-card.jpg" aria-label="Card de membru cu QR" autoplay loop muted playsinline preload="metadata"></video><figcaption><b><span class="num">8</span>Card de membru</b><span>Cardul digital cu QR pe tot ecranul, pentru recepție.</span></figcaption></figure>
+<figure><video src="media/01-home.mp4" poster="media/01-home.jpg" aria-label="Ecranul Acasă cu Road to VMAX" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">1</span>Acasă și Road to VMAX</b><span>Statusul centrului, top 3 și cât mai ai până la pragul VMAX.</span></figcaption></figure>
+<figure><video src="media/02-centers.mp4" poster="media/02-centers.jpg" aria-label="Comutare între centre" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">2</span>Toate cele 5 centre</b><span>Comutare instant între locații, cu pragul specific fiecăruia.</span></figcaption></figure>
+<figure><video src="media/03-leaderboards.mp4" poster="media/03-leaderboards.jpg" aria-label="Clasamente cu podium" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">3</span>Clasamente</b><span>Podium și clasamentele oficiale ale centrului.</span></figcaption></figure>
+<figure><video src="media/04-besttimes.mp4" poster="media/04-besttimes.jpg" aria-label="Timpi cu filtre și căutare" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">4</span>Timpi și căutare</b><span>Filtre după categorie și căutare rapidă a unui pilot.</span></figcaption></figure>
+<figure><video src="media/05-profile.mp4" poster="media/05-profile.jpg" aria-label="Profil pilot și grafic de evoluție" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">5</span>Profil și evoluție</b><span>Recorduri, sectoare pe tur și graficul progresului.</span></figcaption></figure>
+<figure><video src="media/06-session.mp4" poster="media/06-session.jpg" aria-label="Detaliu sesiune" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">6</span>Detaliu sesiune</b><span>Istoricul sesiunilor și clasamentul complet al cursei.</span></figcaption></figure>
+<figure><video src="media/07-teams.mp4" poster="media/07-teams.jpg" aria-label="Echipe: campionat, rezultate, forum" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">7</span>Echipe</b><span>Campionat, rezultate și forumul echipei.</span></figcaption></figure>
+<figure><video src="media/08-card.mp4" poster="media/08-card.jpg" aria-label="Card de membru cu QR" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">8</span>Card de membru</b><span>Cardul digital cu QR pe tot ecranul, pentru recepție.</span></figcaption></figure>
 </section>
 <footer>Prototip independent, construit pe date publice Apex Timing. Numele piloților din demo sunt inventate.</footer>
 </main>
+<script>
+// Play each demo only while it is on screen; with Reduce Motion, keep the poster and controls.
+(() => {
+  const videos = [...document.querySelectorAll('figure video')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  const apply = () => videos.forEach(v => {
+    v.controls = reduce.matches;
+    if (reduce.matches) return;
+    if (visible.has(v)) v.play().catch(() => {}); else v.pause();
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    apply();
+  }, { rootMargin: '200px 0px' });
+  videos.forEach(v => io.observe(v));
+  reduce.addEventListener('change', () => { if (reduce.matches) videos.forEach(v => v.pause()); apply(); });
+})();
+</script>
 </body>
 </html>
