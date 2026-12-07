@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Demo aplicație VMAX</title>
 <style>
 :root{--bg:#0b0b0c;--card:#17171a;--ink:#f4f4f5;--muted:#a1a1aa;--red:#e31f24;--line:#2a2a2e}
@@ -24,6 +25,12 @@ figcaption b{display:block;font-size:17px;margin-bottom:2px}
 figcaption span{color:var(--muted);font-size:14px}
 .num{color:var(--red);font-weight:700;margin-right:6px}
 footer{margin-top:32px;color:var(--muted);font-size:13px}
+.offer{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.offer>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.offer h2{font-size:20px;margin:0 0 10px}
+.offer ul{margin:0;padding-left:20px}
+.offer li{margin:6px 0}
+.offer li::marker{color:var(--red)}
 </style>
 </head>
 <body>
@@ -32,7 +39,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
 <div class="brand">VMAX</div>
 <h1>O singură aplicație iOS pentru toate cele 5 centre VMAX</h1>
 <p class="lead">Titan, Romexpo, Cluj, Brașov și Timișoara într-o aplicație nativă: clasamente, timpi, profil cu evoluție, echipe și card de membru.</p>
-<span class="note">Prototip neoficial · date sintetice în demo</span>
+<span class="note">Demo cu date sintetice · numele piloților sunt inventate</span>
 </header>
 <section class="grid">
 <figure><video src="media/01-home.mp4" poster="media/01-home.jpg" aria-label="Ecranul Acasă cu Road to VMAX" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">1</span>Acasă și Road to VMAX</b><span>Statusul centrului, top 3 și cât mai ai până la pragul VMAX.</span></figcaption></figure>
@@ -44,7 +51,27 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
 <figure><video src="media/07-teams.mp4" poster="media/07-teams.jpg" aria-label="Echipe: campionat, rezultate, forum" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">7</span>Echipe</b><span>Campionat, rezultate și forumul echipei.</span></figcaption></figure>
 <figure><video src="media/08-card.mp4" poster="media/08-card.jpg" aria-label="Card de membru cu QR" loop muted playsinline preload="none" controls></video><figcaption><b><span class="num">8</span>Card de membru</b><span>Cardul digital cu QR pe tot ecranul, pentru recepție.</span></figcaption></figure>
 </section>
-<footer>Prototip independent, construit pe date publice Apex Timing. Numele piloților din demo sunt inventate.</footer>
+<section class="offer">
+<div>
+<h2>Ce primiți</h2>
+<ul>
+<li>O singură aplicație nativă iOS pentru Titan, Romexpo, Cluj, Brașov și Timișoara.</li>
+<li>Gratuit: fără cost de dezvoltare, licență sau comision.</li>
+<li>Publicată din contul Apple al VMAX, pe brandul vostru.</li>
+<li>Codul sursă predat vouă, privat.</li>
+<li>Mentenanță gratuită 6 luni după lansare.</li>
+</ul>
+</div>
+<div>
+<h2>Cum funcționează</h2>
+<ul>
+<li>Folosește sistemul Apex Timing pe care îl aveți deja: conturile, rezultatele și cardurile de membru rămân acolo.</li>
+<li>Nu înlocuiește nimic la recepție, casă sau cronometrare.</li>
+<li>Lansarea se face doar cu acordul vostru și al Apex Timing. Vă ajut cu cererea către ei.</li>
+</ul>
+</div>
+</section>
+<footer>Construit de un client VMAX. Contact: Teodor Ionașcu.</footer>
 </main>
 <script>
 // Play each demo only while it is on screen; with Reduce Motion, keep the poster and controls.
